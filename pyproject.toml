@@ -1,0 +1,48 @@
+[project]
+name = "clair-sdk"
+version = "0.1.0"
+description = "The Python SDK for Clair: live web data for AI agents and workflows."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Clair", email = "hello@clair.im" }]
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1", "typing-extensions>=4.6"]
+keywords = ["clair", "web data", "ai agents", "google search", "google maps", "amazon", "linkedin", "instagram", "serp", "web scraping"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://clair.im"
+Documentation = "https://clair.im/docs"
+Repository = "https://github.com/clair-im/clair-python"
+Issues = "https://github.com/clair-im/clair-python/issues"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clair_sdk"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["src/clair_sdk/_generated.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+warn_return_any = false
+files = ["src", "scripts", "tests"]
